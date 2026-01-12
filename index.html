@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蒙城县中医院 - 护士长工作手册 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题 -->
+        <header class="header">
+            <h1>蒙城县中医院</h1>
+            <h2>护士长工作手册 2026</h2>
+            <div class="hospital-logo">
+                <div class="logo-placeholder">
+                    <i class="fas fa-hospital-alt"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- 数据管理工具栏 -->
+        <div class="toolbar">
+            <button onclick="exportData()" class="btn btn-export">
+                <i class="fas fa-download"></i> 导出数据
+            </button>
+            <label for="importFile" class="btn btn-import">
+                <i class="fas fa-upload"></i> 导入数据
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+            </label>
+            <button onclick="clearAllData()" class="btn btn-clear">
+                <i class="fas fa-trash-alt"></i> 清空数据
+            </button>
+            <div class="data-status">
+                <span id="lastSaved">未保存</span>
+            </div>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 左侧导航 -->
+            <nav class="sidebar">
+                <div class="nav-section">
+                    <h3><i class="fas fa-calendar-alt"></i> 月度工作</h3>
+                    <ul id="monthList">
+                        <!-- 月份列表由JavaScript动态生成 -->
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3><i class="fas fa-users"></i> 人员管理</h3>
+                    <ul>
+                        <li><a href="#" onclick="showSection('personnel')">护理人员一览表</a></li>
+                        <li><a href="#" onclick="showSection('structure')">人员结构</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3><i class="fas fa-chart-line"></i> 统计报表</h3>
+                    <ul>
+                        <li><a href="#" onclick="showSection('statistics')">工作量统计</a></li>
+                        <li><a href="#" onclick="showSection('quality')">质控达标率</a></li>
+                        <li><a href="#" onclick="showSection('annual')">年度总结</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3><i class="fas fa-clipboard-list"></i> 其他记录</h3>
+                    <ul>
+                        <li><a href="#" onclick="showSection('events')">不良事件</a></li>
+                        <li><a href="#" onclick="showSection('meetings')">质量会议</a></li>
+                        <li><a href="#" onclick="showSection('training')">学习记录</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- 右侧内容区域 -->
+            <main class="content-area" id="contentArea">
+                <!-- 内容由JavaScript动态加载 -->
+                <div class="welcome-message">
+                    <h2><i class="fas fa-heartbeat"></i> 欢迎使用护士长工作手册</h2>
+                    <p>请从左侧选择要查看或编辑的模块</p>
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-user-nurse"></i>
+                            <h3>护理人员</h3>
+                            <span id="nurseCount">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>月度记录</h3>
+                            <span id="monthRecords">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>质控指标</h3>
+                            <span id="qualityIndicators">14</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 底部信息 -->
+        <footer class="footer">
+            <p>蒙城县中医院护理部编印 © 2026</p>
+            <p>数据保存在本地浏览器，请定期导出备份</p>
+        </footer>
+    </div>
+
+    <!-- 加载JavaScript文件 -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="export.js"></script>
+    
+    <script>
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
